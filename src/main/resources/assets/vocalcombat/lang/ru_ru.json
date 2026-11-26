@@ -1,0 +1,22 @@
+{
+  "key.vocalcombat.calibrate": "Калибровка микрофона",
+  "key.categories.vocalcombat": "Vocal Combat",
+  "gui.vocalcombat.singing": "Пой!",
+  "gui.vocalcombat.combo": "Комбо: %s",
+  "gui.vocalcombat.accuracy": "Точность: %s%%",
+  "gui.vocalcombat.hits": "Попаданий: %s  Промахов: %s",
+  "gui.vocalcombat.song": "%s (%s)",
+  "gui.vocalcombat.result.success": "Успех!",
+  "gui.vocalcombat.result.fail": "Провал...",
+  "gui.vocalcombat.result.damage": "Нанесено урона: %s",
+  "gui.vocalcombat.calibration": "Калибровка микрофона",
+  "gui.vocalcombat.device": "Устройство: %s",
+  "gui.vocalcombat.device.default": "по умолчанию",
+  "gui.vocalcombat.threshold": "Порог шума: %s",
+  "gui.vocalcombat.octave.on": "Любая октава: ВКЛ",
+  "gui.vocalcombat.octave.off": "Любая октава: ВЫКЛ",
+  "gui.vocalcombat.level": "Уровень сигнала",
+  "gui.vocalcombat.hint": "Спой или промычи «ля» — маркер должен двигаться",
+  "gui.vocalcombat.no_signal": "Голос не слышен",
+  "msg.vocalcombat.no_mic": "Микрофон недоступен — обычный бой"
+}

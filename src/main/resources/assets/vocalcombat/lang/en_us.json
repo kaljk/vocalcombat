@@ -1,0 +1,22 @@
+{
+  "key.vocalcombat.calibrate": "Microphone calibration",
+  "key.categories.vocalcombat": "Vocal Combat",
+  "gui.vocalcombat.singing": "Sing!",
+  "gui.vocalcombat.combo": "Combo: %s",
+  "gui.vocalcombat.accuracy": "Accuracy: %s%%",
+  "gui.vocalcombat.hits": "Hits: %s  Misses: %s",
+  "gui.vocalcombat.song": "%s (%s)",
+  "gui.vocalcombat.result.success": "Success!",
+  "gui.vocalcombat.result.fail": "Failed...",
+  "gui.vocalcombat.result.damage": "Damage dealt: %s",
+  "gui.vocalcombat.calibration": "Microphone calibration",
+  "gui.vocalcombat.device": "Device: %s",
+  "gui.vocalcombat.device.default": "system default",
+  "gui.vocalcombat.threshold": "Noise threshold: %s",
+  "gui.vocalcombat.octave.on": "Any octave counts: ON",
+  "gui.vocalcombat.octave.off": "Any octave counts: OFF",
+  "gui.vocalcombat.level": "Input level",
+  "gui.vocalcombat.hint": "Sing or hum \"la\" - the marker should move",
+  "gui.vocalcombat.no_signal": "No voice detected",
+  "msg.vocalcombat.no_mic": "Microphone unavailable - normal combat"
+}
