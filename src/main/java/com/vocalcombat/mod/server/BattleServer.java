@@ -1,6 +1,7 @@
 package com.vocalcombat.mod.server;
 
 import com.vocalcombat.mod.VocalCombatMod;
+import com.vocalcombat.mod.combat.CombatDifficulty;
 import com.vocalcombat.mod.net.BattleResultPacket;
 import com.vocalcombat.mod.net.Net;
 import com.vocalcombat.mod.net.OpenBattlePacket;
@@ -95,7 +96,8 @@ public final class BattleServer {
         if (player.distanceToSqr(target) > MAX_DIST_SQ) return;
 
         if (result == BattleResultPacket.SUCCESS) {
-            float dmg = Mth.clamp(damage, 0f, MAX_DAMAGE);
+            float cap = Math.min(MAX_DAMAGE, CombatDifficulty.fromMob(target).maxDamage());
+            float dmg = Mth.clamp(damage, 0f, cap);
             if (dmg > 0f) {
                 target.hurt(player.damageSources().playerAttack(player), dmg);
             }

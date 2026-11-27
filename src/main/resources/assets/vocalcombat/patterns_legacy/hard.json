@@ -1,0 +1,29 @@
+{
+  "name": "Boss Aria",
+  "tier": 3,
+  "bpm": 130,
+  "baseDamage": 20,
+  "toleranceCents": 90,
+  "holdRatio": 0.55,
+  "passAccuracy": 0.4,
+  "leadInBeats": 4,
+  "entities": [],
+  "notes": [
+    { "beat": 0,   "length": 1,   "midi": 60 },
+    { "beat": 1,   "length": 1,   "midi": 63 },
+    { "beat": 2,   "length": 1,   "midi": 67 },
+    { "beat": 3,   "length": 1,   "midi": 66 },
+    { "beat": 4,   "length": 1,   "midi": 65 },
+    { "beat": 5,   "length": 1,   "midi": 62 },
+    { "beat": 6,   "length": 0.5, "midi": 64 },
+    { "beat": 6.5, "length": 0.5, "midi": 66 },
+    { "beat": 7,   "length": 1,   "midi": 67 },
+    { "beat": 8,   "length": 1,   "midi": 65 },
+    { "beat": 9,   "length": 1,   "midi": 63 },
+    { "beat": 10,  "length": 1,   "midi": 60 },
+    { "beat": 11,  "length": 1,   "midi": 62 },
+    { "beat": 12,  "length": 1,   "midi": 65 },
+    { "beat": 13,  "length": 1,   "midi": 68 },
+    { "beat": 14,  "length": 2,   "midi": 67 }
+  ]
+}

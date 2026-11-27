@@ -19,9 +19,15 @@ public class CalibrationScreen extends Screen {
     private final MicrophoneInputManager mic = MicrophoneInputManager.get();
     private List<String> devices = new ArrayList<>();
     private Button deviceButton;
+    private final Screen parent;
 
     public CalibrationScreen() {
+        this(null);
+    }
+
+    public CalibrationScreen(Screen parent) {
         super(Component.translatable("gui.vocalcombat.calibration"));
+        this.parent = parent;
     }
 
     private static float meter(double v) {
@@ -39,8 +45,8 @@ public class CalibrationScreen extends Screen {
                 .bounds(cx - 150, 40, 300, 20).build());
         addRenderableWidget(new ThresholdSlider(cx - 150, 66, 300, 20));
         addRenderableWidget(Button.builder(octaveLabel(), b -> {
-            ClientConfig.OCTAVE_INVARIANT.set(!ClientConfig.OCTAVE_INVARIANT.get());
-            ClientConfig.SPEC.save();
+            VocalConfig.get().octaveInvariant = !VocalConfig.get().octaveInvariant;
+            VocalConfig.save();
             b.setMessage(octaveLabel());
         }).bounds(cx - 150, 92, 300, 20).build());
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
@@ -50,21 +56,21 @@ public class CalibrationScreen extends Screen {
     }
 
     private Component deviceLabel() {
-        String d = ClientConfig.DEVICE.get();
+        String d = VocalConfig.get().micDevice;
         return Component.translatable("gui.vocalcombat.device",
                 d.isEmpty() ? Component.translatable("gui.vocalcombat.device.default").getString() : d);
     }
 
     private Component octaveLabel() {
-        return Component.translatable(ClientConfig.OCTAVE_INVARIANT.get()
+        return Component.translatable(VocalConfig.get().octaveInvariant
                 ? "gui.vocalcombat.octave.on" : "gui.vocalcombat.octave.off");
     }
 
     private void cycleDevice() {
-        int idx = devices.indexOf(ClientConfig.DEVICE.get());
+        int idx = devices.indexOf(VocalConfig.get().micDevice);
         String next = devices.get((idx + 1) % devices.size());
-        ClientConfig.DEVICE.set(next);
-        ClientConfig.SPEC.save();
+        VocalConfig.get().micDevice = next;
+        VocalConfig.save();
         mic.stop();
         mic.ensureStarted();
         deviceButton.setMessage(deviceLabel());
@@ -85,13 +91,13 @@ public class CalibrationScreen extends Screen {
         y += 12;
         g.fill(cx - 150, y, cx + 150, y + 10, 0x55FFFFFF);
         g.fill(cx - 150, y, cx - 150 + (int) (300 * meter(f.rms())), y + 10, 0xFF55FF55);
-        int thrX = cx - 150 + (int) (300 * meter(ClientConfig.NOISE_THRESHOLD.get()));
+        int thrX = cx - 150 + (int) (300 * meter(VocalConfig.get().noiseGate));
         g.fill(thrX, y - 3, thrX + 2, y + 13, 0xFFFF5555);
 
         y += 26;
         String text = mic.isRunning()
                 ? (f.voiced()
-                    ? String.format(Locale.ROOT, "%s   %.0f Hz", NoteUtil.name((int) Math.round(f.midi())), f.hz())
+                    ? String.format(Locale.ROOT, "%s   %.0f Hz", NoteUtil.solfege((int) Math.round(f.midi())).getString(), f.hz())
                     : Component.translatable("gui.vocalcombat.no_signal").getString())
                 : mic.lastError();
         g.drawCenteredString(font, text, cx, y, mic.isRunning() ? 0xFFFFFF : 0xFF5555);
@@ -105,13 +111,18 @@ public class CalibrationScreen extends Screen {
     }
 
     @Override
+    public void onClose() {
+        minecraft.setScreen(parent);
+    }
+
+    @Override
     public boolean isPauseScreen() {
         return false;
     }
 
     private final class ThresholdSlider extends AbstractSliderButton {
         ThresholdSlider(int x, int y, int w, int h) {
-            super(x, y, w, h, Component.empty(), toSlider(ClientConfig.NOISE_THRESHOLD.get()));
+            super(x, y, w, h, Component.empty(), toSlider(VocalConfig.get().noiseGate));
             updateMessage();
         }
 
@@ -132,14 +143,14 @@ public class CalibrationScreen extends Screen {
         @Override
         protected void applyValue() {
             double thr = fromSlider(value);
-            ClientConfig.NOISE_THRESHOLD.set(thr);
+            VocalConfig.get().noiseGate = (float) thr;
             mic.setNoiseThreshold((float) thr);
         }
 
         @Override
         public void onRelease(double mouseX, double mouseY) {
             super.onRelease(mouseX, mouseY);
-            ClientConfig.SPEC.save();
+            VocalConfig.save();
         }
     }
 }

@@ -18,6 +18,7 @@ public final class PerformanceJudge {
     private final double beatMs;
     private final int n;
     private final int[] total, matched, state;
+    private volatile int transpose;
     private int cursor;
     private int combo, maxCombo, hits, misses;
     private double scoreSum, damage;
@@ -32,6 +33,11 @@ public final class PerformanceJudge {
         this.state = new int[n];
     }
 
+    /** Сдвиг всей мелодии в полутонах (подстройка под голос игрока). */
+    public void setTranspose(int semitones) {
+        this.transpose = semitones;
+    }
+
     /** songMs — время кадра от начала песни (уже с поправкой на задержку микрофона). */
     public synchronized void onFrame(PitchFrame f, double songMs) {
         for (int i = cursor; i < n; i++) {
@@ -41,7 +47,7 @@ public final class PerformanceJudge {
             if (s > songMs) break;
             if (songMs <= e) {
                 total[i]++;
-                if (f.voiced() && Math.abs(NoteUtil.centsOff(f.midi(), ne.midi, octaveInvariant)) <= p.toleranceCents) {
+                if (f.voiced() && Math.abs(NoteUtil.centsOff(f.midi(), ne.midi + transpose, octaveInvariant)) <= p.toleranceCents) {
                     matched[i]++;
                 }
             }
@@ -109,6 +115,6 @@ public final class PerformanceJudge {
     }
 
     public synchronized boolean passed() {
-        return accuracy() >= p.passAccuracy;
+        return accuracy() >= p.passAccuracy && misses <= p.maxMissRatio * n;
     }
 }

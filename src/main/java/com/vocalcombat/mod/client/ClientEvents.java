@@ -33,7 +33,7 @@ public final class ClientEvents {
             if (!e.isAttack()) return;
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.level == null || mc.screen != null) return;
-            if (mc.player.isSpectator() || !ClientConfig.ENABLED.get()) return;
+            if (mc.player.isSpectator() || !VocalConfig.get().enabled) return;
             if (!(mc.hitResult instanceof EntityHitResult hit)) return;
             if (!(hit.getEntity() instanceof Mob target) || !target.isAlive()) return;
 
@@ -50,7 +50,7 @@ public final class ClientEvents {
             Minecraft mc = Minecraft.getInstance();
             while (CALIBRATE_KEY.consumeClick()) {
                 if (mc.screen == null && mc.player != null) {
-                    mc.setScreen(new CalibrationScreen());
+                    mc.setScreen(new SettingsScreen());
                 }
             }
         }

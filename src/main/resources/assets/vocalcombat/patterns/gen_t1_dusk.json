@@ -1,0 +1,25 @@
+{
+  "name": "Тихие сумерки",
+  "key": "A минор пентатоника",
+  "seconds": 12.6,
+  "tier": 1,
+  "bpm": 76,
+  "baseDamage": 6,
+  "toleranceCents": 220,
+  "holdRatio": 0.4,
+  "passAccuracy": 0.3,
+  "leadInBeats": 4,
+  "entities": [],
+  "notes": [
+    { "beat": 0, "length": 2, "midi": 57 },
+    { "beat": 2, "length": 1, "midi": 60 },
+    { "beat": 3, "length": 1, "midi": 62 },
+    { "beat": 4, "length": 2, "midi": 64 },
+    { "beat": 6, "length": 1, "midi": 62 },
+    { "beat": 7, "length": 1, "midi": 60 },
+    { "beat": 8, "length": 2, "midi": 57 },
+    { "beat": 10, "length": 1, "midi": 57 },
+    { "beat": 11, "length": 1, "midi": 60 },
+    { "beat": 12, "length": 3.5, "midi": 57 }
+  ]
+}

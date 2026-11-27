@@ -1,0 +1,26 @@
+{
+  "name": "Night Chant",
+  "tier": 2,
+  "bpm": 100,
+  "baseDamage": 10,
+  "toleranceCents": 150,
+  "holdRatio": 0.5,
+  "passAccuracy": 0.35,
+  "leadInBeats": 4,
+  "entities": [],
+  "notes": [
+    { "beat": 0,  "length": 1,   "midi": 60 },
+    { "beat": 1,  "length": 1,   "midi": 62 },
+    { "beat": 2,  "length": 1,   "midi": 64 },
+    { "beat": 3,  "length": 1,   "midi": 67 },
+    { "beat": 4,  "length": 1.5, "midi": 65 },
+    { "beat": 6,  "length": 1,   "midi": 64 },
+    { "beat": 7,  "length": 1,   "midi": 62 },
+    { "beat": 8,  "length": 1,   "midi": 60 },
+    { "beat": 9,  "length": 1,   "midi": 64 },
+    { "beat": 10, "length": 1,   "midi": 67 },
+    { "beat": 11, "length": 1,   "midi": 65 },
+    { "beat": 12, "length": 2,   "midi": 62 },
+    { "beat": 14, "length": 2,   "midi": 60 }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Lullaby",
+  "tier": 1,
+  "bpm": 80,
+  "baseDamage": 6,
+  "toleranceCents": 200,
+  "holdRatio": 0.4,
+  "passAccuracy": 0.3,
+  "leadInBeats": 4,
+  "entities": [],
+  "notes": [
+    { "beat": 0,  "length": 2, "midi": 60 },
+    { "beat": 2,  "length": 2, "midi": 64 },
+    { "beat": 4,  "length": 2, "midi": 67 },
+    { "beat": 6,  "length": 2, "midi": 64 },
+    { "beat": 8,  "length": 2, "midi": 62 },
+    { "beat": 10, "length": 2, "midi": 65 },
+    { "beat": 12, "length": 4, "midi": 60 }
+  ]
+}

@@ -1,7 +1,7 @@
 package com.vocalcombat.mod.voice;
 
 import com.mojang.logging.LogUtils;
-import com.vocalcombat.mod.client.ClientConfig;
+import com.vocalcombat.mod.client.VocalConfig;
 import org.slf4j.Logger;
 
 import javax.sound.sampled.AudioFormat;
@@ -32,6 +32,7 @@ public final class MicrophoneInputManager {
     private volatile PitchFrame latest = PitchFrame.SILENCE;
     private volatile Consumer<PitchFrame> listener;
     private volatile float noiseThreshold = 0.02f;
+    private volatile float gain = 1.0f;
     private volatile float minConfidence = 0.55f;
     private volatile String lastError = "";
 
@@ -63,6 +64,10 @@ public final class MicrophoneInputManager {
         this.listener = l;
     }
 
+    public void setGain(float v) {
+        this.gain = v;
+    }
+
     public void setNoiseThreshold(float v) {
         this.noiseThreshold = v;
     }
@@ -82,10 +87,11 @@ public final class MicrophoneInputManager {
     /** Открывает микрофон, если он ещё не открыт. Возвращает false, если не получилось. */
     public synchronized boolean ensureStarted() {
         if (running) return true;
-        noiseThreshold = ClientConfig.NOISE_THRESHOLD.get().floatValue();
+        noiseThreshold = VocalConfig.get().noiseGate;
+        gain = VocalConfig.get().micGain;
         TargetDataLine l = null;
         try {
-            l = openLine(ClientConfig.DEVICE.get());
+            l = openLine(VocalConfig.get().micDevice);
             l.open(FORMAT, HOP * 2 * 4);
             l.start();
         } catch (Exception ex) {
@@ -144,7 +150,7 @@ public final class MicrophoneInputManager {
             double sum = 0;
             for (int i = 0; i < s; i++) {
                 short v = (short) ((bytes[2 * i + 1] << 8) | (bytes[2 * i] & 0xFF));
-                float f = v / 32768f;
+                float f = Math.max(-1f, Math.min(1f, v / 32768f * gain));
                 window[WINDOW - s + i] = f;
                 sum += f * f;
             }

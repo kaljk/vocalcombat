@@ -1,5 +1,6 @@
 package com.vocalcombat.mod.client;
 
+import com.vocalcombat.mod.combat.CombatDifficulty;
 import com.vocalcombat.mod.net.BattleResultPacket;
 import com.vocalcombat.mod.net.Net;
 import com.vocalcombat.mod.song.SongPattern;
@@ -25,12 +26,13 @@ public final class ClientBattle {
             Net.CHANNEL.sendToServer(new BattleResultPacket(mobId, BattleResultPacket.SKIPPED, 0f));
             return;
         }
-        if (!ClientConfig.ENABLED.get() || !MicrophoneInputManager.get().ensureStarted()) {
+        if (!VocalConfig.get().enabled || !MicrophoneInputManager.get().ensureStarted()) {
             mc.player.displayClientMessage(Component.translatable("msg.vocalcombat.no_mic"), true);
             Net.CHANNEL.sendToServer(new BattleResultPacket(mobId, BattleResultPacket.SKIPPED, 0f));
             return;
         }
-        SongPattern pattern = SongPatternLoader.INSTANCE.forEntity(target);
-        mc.setScreen(new SingingScreen(target, pattern));
+        CombatDifficulty difficulty = CombatDifficulty.fromMob(target); // только от HP моба, без выбора игрока
+        SongPattern pattern = SongPatternLoader.INSTANCE.forEntity(target, difficulty);
+        mc.setScreen(new SingingScreen(target, pattern, difficulty));
     }
 }
